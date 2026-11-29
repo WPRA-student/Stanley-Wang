@@ -76,10 +76,10 @@ void autonomous() {}
  */
 void opcontrol() {
 	pros::Controller master(pros::E_CONTROLLER_MASTER);
-	pros::MotorGroup left_mg({4});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
-	pros::MotorGroup right_mg({-10});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
-	pros::MotorGroup arm({6});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
-	pros::MotorGroup claw({7});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
+	pros::MotorGroup left_mg({2});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
+	pros::MotorGroup right_mg({-3});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
+	pros::MotorGroup arm({4});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
+	pros::MotorGroup claw({5});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
 
 
 	while (true) {
