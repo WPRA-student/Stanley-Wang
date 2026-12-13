@@ -1,5 +1,10 @@
 
 #include "main.h"
+pros::Controller master(pros::E_CONTROLLER_MASTER);
+	pros::MotorGroup left_mg({19});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
+	pros::MotorGroup right_mg({-16});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
+	pros::MotorGroup arm({17});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
+	pros::MotorGroup claw({18});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
 
 /**
  * A callback function for LLEMU's center button.
@@ -59,7 +64,31 @@ void competition_initialize() {}
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-void autonomous() {}
+void drive_fowards(){
+	left_mg.move(100);
+	right_mg.move(100);
+	pros::delay(1000);
+	left_mg.move(0);
+	left_mg.move(0);
+	pros::delay(1000);
+}
+void turn_left(){
+left_mg.move(100);
+	right_mg.move(-100);
+	pros::delay(1000);
+	left_mg.move(0);
+	left_mg.move(0);
+	pros::delay(1000);
+}
+
+
+
+void autonomous() {
+	drive_fowards();
+	turn_left();
+	drive_fowards();
+	
+}
 
 /**
  * Runs the operator control code. This function will be started in its own task
@@ -75,11 +104,7 @@ void autonomous() {}
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	pros::Controller master(pros::E_CONTROLLER_MASTER);
-	pros::MotorGroup left_mg({2});    // Creates a motor group with forwards ports 1 & 3 and reversed port 2
-	pros::MotorGroup right_mg({-3});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
-	pros::MotorGroup arm({4});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
-	pros::MotorGroup claw({5});  // Creates a motor group with forwards port 5 and reversed ports 4 & 6
+	
 
 
 	while (true) {
